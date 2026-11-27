@@ -1,0 +1,5 @@
+# 依赖 / 系统文件忽略列表
+# 注意：.kiro 绝不能出现在这里 —— Kiroween 提交要求仓库根目录保留 /.kiro
+.DS_Store
+node_modules/
+*.log

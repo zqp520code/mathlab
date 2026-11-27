@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathLab 数形实验室 — 动手学高中数学</title>
+<meta name="description" content="给高中生的动手数学工具：分步解一元二次方程、拖动三角形顶点、调参数看函数图像、随堂测即时反馈。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>MathLab 数形实验室</h1>
+  <p class="tagline">动手玩图像，把高中数学学明白 —— 步骤比答案重要</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="数学模块">
+  <button class="tab active" role="tab" data-tab="algebra" aria-selected="true">代数 · 解方程</button>
+  <button class="tab" role="tab" data-tab="geometry" aria-selected="false">几何 · 拖三角形</button>
+  <button class="tab" role="tab" data-tab="function" aria-selected="false">函数 · 调参数</button>
+  <button class="tab" role="tab" data-tab="quiz" aria-selected="false">随堂测</button>
+</nav>
+
+<main>
+  <section id="algebra" class="panel active" role="tabpanel" aria-label="代数">
+    <h2>代数 — 解一元二次方程</h2>
+    <p class="intro">输入 a、b、c，解 ax² + bx + c = 0 —— 每一步都会讲清楚“为什么这样变”。</p>
+    <div class="controls">
+      <label>a <input id="alg-a" type="number" step="any" value="1" aria-label="系数 a"></label>
+      <label>b <input id="alg-b" type="number" step="any" value="-5" aria-label="系数 b"></label>
+      <label>c <input id="alg-c" type="number" step="any" value="6" aria-label="系数 c"></label>
+      <button id="alg-solve" type="button">开始分步解</button>
+    </div>
+    <p class="hint">例题已填好：x² − 5x + 6 = 0，点“开始分步解”或直接改数字再点。键盘 ← → 也能翻步骤。</p>
+    <p id="alg-error" class="error" role="alert"></p>
+    <ol id="alg-steps" class="steps"></ol>
+    <div class="step-nav">
+      <button id="alg-prev" type="button">← 上一步</button>
+      <span id="alg-counter"></span>
+      <button id="alg-next" type="button">下一步 →</button>
+    </div>
+  </section>
+
+  <section id="geometry" class="panel" role="tabpanel" aria-label="几何" hidden>
+    <h2>几何 — 拖动三角形顶点</h2>
+    <p class="intro">拖动三角形的顶点，边长、角度、面积实时变化，直观看到勾股定理。</p>
+    <canvas id="geo-canvas" width="860" height="360" aria-label="可拖动的三角形"></canvas>
+    <p class="hint">拖动 A、B、C 三个顶点（鼠标或手指都行）。初始是 6–8–10 直角三角形，试着拖成别的形状。</p>
+    <p id="geo-error" class="error" role="alert"></p>
+    <div id="geo-readout" class="geo-grid"></div>
+    <p id="geo-pythag" class="readout"></p>
+    <div class="step-nav">
+      <button id="geo-reset" type="button">恢复 6–8–10 三角形</button>
+      <span id="geo-right" class="readout"></span>
+    </div>
+  </section>
+
+  <section id="function" class="panel" role="tabpanel" aria-label="函数" hidden>
+    <h2>函数 — 调参数看图像</h2>
+    <p class="intro">拖动 a、b、c 三个滑块，二次函数 y = ax² + bx + c 的图像跟着变，顶点与对称轴实时标注。</p>
+    <canvas id="func-canvas" width="860" height="360" aria-label="二次函数图像"></canvas>
+    <p id="func-info" class="readout"></p>
+    <p id="func-note" class="hint"></p>
+    <div class="slider-row">
+      <label>a = <span id="func-a-val">1</span><input id="func-a" type="range" min="-3" max="3" step="0.1" value="1" aria-label="参数 a"></label>
+      <label>b = <span id="func-b-val">0</span><input id="func-b" type="range" min="-6" max="6" step="0.5" value="0" aria-label="参数 b"></label>
+      <label>c = <span id="func-c-val">0</span><input id="func-c" type="range" min="-6" max="6" step="0.5" value="0" aria-label="参数 c"></label>
+    </div>
+    <p class="hint">试试：把 a 拖到负数，开口就朝下；把 b 拖动，顶点会左右移动；a 拖到 0，抛物线退化成直线。</p>
+  </section>
+
+  <section id="quiz" class="panel" role="tabpanel" aria-label="随堂测" hidden>
+    <h2>随堂测 — 答完立刻知道错在哪</h2>
+    <p class="intro">每个模块 4 道选择题，共 12 道。答错不只打叉，会告诉你错在哪一步。</p>
+    <p id="quiz-score" class="readout"></p>
+    <div id="quiz-list" class="quiz-list"></div>
+    <div class="step-nav">
+      <button id="quiz-retry" type="button">再练一次</button>
+      <span id="quiz-total"></span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>MathLab 数形实验室 · Kiroween 2026 · Built with Kiro (spec-driven: <code>.kiro/specs/math-tutor/</code>) · 纯静态页面，无后端</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
