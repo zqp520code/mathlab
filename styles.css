@@ -58,6 +58,7 @@ body {
 }
 
 main { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+.panel { scroll-margin-top: 76px; }
 .panel h2 { margin: 4px 0 8px; font-size: 22px; }
 .intro { color: var(--muted); margin: 0 0 16px; }
 
@@ -82,6 +83,10 @@ main { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
 @media (max-width: 560px) {
   .site-header h1 { font-size: 23px; }
   body { font-size: 16px; }
+  /* 小屏：4 个标签排成两行，全部可见，不用横向滑切换栏 */
+  .tabs { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+  .tab { flex: 1 1 40%; padding: 10px 8px; font-size: 15px; }
+  .panel { scroll-margin-top: 132px; }
 }
 
 /* 代数 / 函数模块（11 月 28–29 日，提前完成） */
@@ -107,8 +112,8 @@ main { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
 #geo-canvas:active { cursor: grabbing; }
 .readout { font-weight: 600; color: var(--primary-dark); margin: 10px 0 0; }
 .slider-row { display: grid; gap: 12px; margin-top: 12px; }
-.slider-row label { font-weight: 600; display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; }
-.slider-row input[type="range"] { width: 100%; accent-color: var(--primary); }
+.slider-row label { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.slider-row input[type="range"] { flex: 1; min-width: 0; width: auto; height: 32px; accent-color: var(--primary); }
 
 /* 几何 / 随堂测模块（11 月 30 日，提前到 11 月 27 日做完） */
 .geo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }

@@ -261,6 +261,7 @@
       panel.hidden = !active;
     });
     if (pushHash) history.replaceState(null, '', '#' + name);
+    if (pushHash) window.scrollTo(0, 0); /* 切模块后回到顶部，标题不再被置顶切换栏遮住 */
   }
 
   tabs.forEach(function (tab) {
